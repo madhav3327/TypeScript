@@ -15,8 +15,10 @@ processInput(10) should return 20
 */
 
 function processInput(input: string | number): string | number {
-  // Write your code here
-  return input;
+  if(typeof input=== "string")
+  return input.toUpperCase();
+  else
+    return input*2;
 }
 
 console.log(processInput("hello"));

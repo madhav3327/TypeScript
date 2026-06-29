@@ -15,10 +15,23 @@ formatUser({ id: 1, username: "madhav" }) should return "#1 madhav (no email)"
 */
 
 // Define your User interface here
-
-function formatUser(user: unknown): string {
-  // Replace unknown with your User interface and write your code here
-  return "";
+interface User{
+  id:number;
+  username:string;
+  email?:string;
 }
 
-console.log(formatUser({ id: 1, username: "madhav" }));
+function formatUser(user: User): string {
+  // Replace unknown with your User interface and write your code here
+  let emailfinal:string;
+  if(user.email==null){
+    user.email= "no email";
+  }
+
+  
+  let output = `#${user.id} ${user.username} (${user.email})`;
+
+  return output;
+}
+
+console.log(formatUser({ id: 1, username: "madhav" ,email:"saimadhav.chary@gmail.com"}));
